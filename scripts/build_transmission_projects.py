@@ -33,12 +33,14 @@ import numpy as np
 import pandas as pd
 import pypsa
 import shapely
-from _helpers import configure_logging, create_logger
+from _helpers import PYPSA_V1, configure_logging, create_logger
 from scipy import spatial
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 
 logger = create_logger(__name__)
 
+if PYPSA_V1:
+    pypsa.options.params.add.return_names = True
 
 def add_new_buses(n, new_ports):
     # Add new buses for the ports which do not have an existing bus close by. If there are multiple ports at the same location, only one bus is added.

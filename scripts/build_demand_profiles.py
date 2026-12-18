@@ -466,7 +466,7 @@ if __name__ == "__main__":
     substitute = snakemake.params.load_options.get("substitute")
     start_date = snakemake.params.snapshots["start"]
     end_date = snakemake.params.snapshots["end"]
-    out_path = snakemake.output[0]
+    out_path = snakemake.output.demand_profiles
 
     load_source = snakemake.params.load_options.get("source", "gegis")
     weather_year = snakemake.params.load_options["weather_year"]

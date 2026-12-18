@@ -249,7 +249,7 @@ rule build_bus_regions:
         **retrieve_subregion("cluster_network"),
         country_shapes=rules.build_shapes.output.country_shapes,
         offshore_shapes=rules.build_shapes.output.offshore_shapes,
-        base_network=rules.base_network.output.network.replace("_pre_ext.nc",".nc"),
+        base_network=rules.base_network.output.network.replace("_pre_ext.nc", ".nc"),
         #gadm_shapes="resources/" + RDIR + "shapes/MAR2.geojson",
         #using this line instead of the following will test updated gadm shapes for MA.
         #To use: downlaod file from the google drive and place it in resources/" + RDIR + "shapes/
@@ -336,7 +336,7 @@ rule build_demand_profiles:
         load_options=config["load_options"],
         countries=config["countries"],
     input:
-        base_network=rules.base_network.output.network.replace("_pre_ext.nc",".nc"),
+        base_network=rules.base_network.output.network.replace("_pre_ext.nc", ".nc"),
         regions=rules.build_bus_regions.output.regions_onshore,
         load=branch(
             config["load_options"].get("source", "gegis") in ["gegis", "ssp"],
@@ -420,7 +420,7 @@ rule build_powerplants:
         custom_powerplants=config["electricity"]["custom_powerplants"],
         fill_missing_hydro_tech=config["electricity"]["fill_missing_hydro_tech"],
     input:
-        base_network=rules.base_network.output.network.replace("_pre_ext.nc",".nc"),
+        base_network=rules.base_network.output.network.replace("_pre_ext.nc", ".nc"),
         pm_config="configs/powerplantmatching_config.yaml",
         custom_powerplants=branch(
             config["electricity"]["custom_powerplants"]["method"] is not False,
@@ -428,9 +428,10 @@ rule build_powerplants:
             [],
         ),
         osm_powerplants=branch(
-            config["electricity"]["base_network"] in ["osm-prebuilt", "osm-plus-prebuilt"],
+            config["electricity"]["base_network"]
+            in ["osm-prebuilt", "osm-plus-prebuilt"],
             OSMDIR + "all_clean_generators.csv",
-            rules.clean_osm_data.output.generators_csv
+            rules.clean_osm_data.output.generators_csv,
         ),
         #gadm_shapes="resources/" + RDIR + "shapes/MAR2.geojson",
         #using this line instead of the following will test updated gadm shapes for MA.
@@ -465,7 +466,7 @@ rule process_cost_data:
         max_hours=config["electricity"]["max_hours"],
         storage_techs=config["storage_techs"],
     input:
-        network=rules.base_network.output.network.replace("_pre_ext.nc",".nc"),
+        network=rules.base_network.output.network.replace("_pre_ext.nc", ".nc"),
         costs=cost_data,
     output:
         costs="resources/" + RDIR + "costs_{planning_horizons}_{scope}.csv",
@@ -506,7 +507,7 @@ rule add_electricity:
             for attr, fn in d.items()
             if str(fn).startswith("data/")
         },
-        base_network=rules.base_network.output.network.replace("_pre_ext.nc",".nc"),
+        base_network=rules.base_network.output.network.replace("_pre_ext.nc", ".nc"),
         tech_costs=rules.process_cost_data.output.costs.format(
             planning_horizons=config["scenario"]["planning_horizons"][0], scope="elec"
         ),

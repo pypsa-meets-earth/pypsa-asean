@@ -119,7 +119,9 @@ if config["foresight"] == "overnight":
             augmented_line_connection=config["augmented_line_connection"],
             policy_config=config["policy_config"],
         input:
-            network=rules.add_export.output.network.replace("_pre_adjusted.nc","_export.nc"),
+            network=rules.add_export.output.network.replace(
+                "_pre_adjusted.nc", "_export.nc"
+            ),
             costs=rules.process_cost_data.output.costs.format(
                 planning_horizons="{planning_horizons}", scope="sec"
             ),
@@ -168,7 +170,9 @@ if config["foresight"] == "myopic":
             costs=config["costs"],
         input:
             **branch(sector_enable["heat"], HEAT_BASEYEAR),
-            network=rules.add_export.output.network.replace("_pre_adjusted.nc","_export.nc"),
+            network=rules.add_export.output.network.replace(
+                "_pre_adjusted.nc", "_export.nc"
+            ),
             powerplants=rules.build_powerplants.output.powerplants,
             busmap_s=rules.simplify_network.output.busmap,
             busmap=rules.cluster_network.output.busmap,
@@ -231,7 +235,9 @@ if config["foresight"] == "myopic":
             # unpack(input_profile_tech_brownfield),
             simplify_busmap=rules.simplify_network.output.busmap,
             cluster_busmap=rules.cluster_network.output.busmap,
-            network=rules.add_export.output.network.replace("_pre_adjusted.nc","_export.nc"),
+            network=rules.add_export.output.network.replace(
+                "_pre_adjusted.nc", "_export.nc"
+            ),
             network_p=solved_previous_horizon,  #solved network at previous time step
             costs=rules.process_cost_data.output.costs.format(
                 planning_horizons="{planning_horizons}", scope="sec"

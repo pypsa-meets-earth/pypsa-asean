@@ -751,20 +751,22 @@ rule add_export:
         "../scripts/add_export.py"
 
 
-rule final_asean_adjustment:
-    params:
-        electricity=config["electricity"],
-        crs=config["crs"],
-        final_adjustment=config.get("final_adjustment"),
-    input:
-        **retrieve_subregion("final_adjustment"),
-        network=RESDIR
-        + "prenetworks/elec_s{simpl}_{clusters}_ec_l{ll}_{opts}_{sopts}_{planning_horizons}_{discountrate}_pre_adjusted.nc",
-    output:
-        RESDIR
-        + "prenetworks/elec_s{simpl}_{clusters}_ec_l{ll}_{opts}_{sopts}_{planning_horizons}_{discountrate}_export.nc",
-    script:
-        "../scripts/final_asean_adjustment.py"
+if config.get("final_adjustment"):
+
+    rule final_asean_adjustment:
+        params:
+            electricity=config["electricity"],
+            crs=config["crs"],
+            final_adjustment=config.get("final_adjustment"),
+        input:
+            **retrieve_subregion("final_adjustment"),
+            network=RESDIR
+            + "prenetworks/elec_s{simpl}_{clusters}_ec_l{ll}_{opts}_{sopts}_{planning_horizons}_{discountrate}_pre_adjusted.nc",
+        output:
+            RESDIR
+            + "prenetworks/elec_s{simpl}_{clusters}_ec_l{ll}_{opts}_{sopts}_{planning_horizons}_{discountrate}_export.nc",
+        script:
+            "../scripts/final_asean_adjustment.py"
 
 
 rule prepare_sector_networks:

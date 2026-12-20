@@ -168,6 +168,7 @@ if config["foresight"] == "myopic":
             sector=config["sector"],
             existing_capacities=config["existing_capacities"],
             costs=config["costs"],
+            transmission_projects=config["transmission_projects"],
         input:
             **branch(sector_enable["heat"], HEAT_BASEYEAR),
             network=rules.add_export.output.network.replace(
@@ -231,6 +232,7 @@ if config["foresight"] == "myopic":
             snapshots=config["snapshots"],
             # drop_leap_day=config["enable"]["drop_leap_day"],
             carriers=config["electricity"]["renewable_carriers"],
+            transmission_projects=config["transmission_projects"],
         input:
             # unpack(input_profile_tech_brownfield),
             simplify_busmap=rules.simplify_network.output.busmap,

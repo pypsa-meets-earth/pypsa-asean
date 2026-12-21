@@ -33,11 +33,14 @@ import numpy as np
 import pandas as pd
 import pypsa
 import shapely
-from _helpers import configure_logging, create_logger
+from _helpers import PYPSA_V1, configure_logging, create_logger
 from scipy import spatial
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 
 logger = create_logger(__name__)
+
+if PYPSA_V1:
+    pypsa.options.params.add.return_names = True
 
 
 def add_new_buses(n, new_ports):
@@ -46,7 +49,7 @@ def add_new_buses(n, new_ports):
     to_add = new_ports[~duplicated]
     added_buses = n.add(
         "Bus",
-        names=to_add.index,
+        name=to_add.index,
         x=to_add.x,
         y=to_add.y,
         v_nom=380,
